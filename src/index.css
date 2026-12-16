@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Liquid Glass ambient canvas & refractive surfaces */
+.liquid-canvas {
+  background-color: #f4f7fb;
+  background-image:
+    radial-gradient(at 12% 10%, rgba(14, 165, 233, 0.12) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(56, 189, 248, 0.1) 0px, transparent 44%),
+    radial-gradient(at 72% 88%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+    radial-gradient(at 18% 82%, rgba(20, 184, 166, 0.06) 0px, transparent 46%);
+}
+
+.dark .liquid-canvas {
+  background-color: #080d17;
+  background-image:
+    radial-gradient(at 14% 8%, rgba(14, 165, 233, 0.14) 0px, transparent 48%),
+    radial-gradient(at 86% 14%, rgba(56, 189, 248, 0.09) 0px, transparent 45%),
+    radial-gradient(at 75% 88%, rgba(59, 130, 246, 0.09) 0px, transparent 50%),
+    radial-gradient(at 15% 85%, rgba(20, 184, 166, 0.07) 0px, transparent 46%);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -12px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 16px 36px -14px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.dark .glass-surface {
+  background: rgba(30, 41, 59, 0.48);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
